@@ -21,7 +21,8 @@ const fetchAllUsers = async () => {
 
   // ここで関数を実行する！
     fetchAllUsers();
- const fetchSelectedColumns = async () => {
+
+    const fetchSelectedColumns = async () => {
     const response = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/userTable?select=id,username`, {
       method: "GET",
       headers: {
@@ -36,7 +37,8 @@ const fetchAllUsers = async () => {
   };
 
   fetchSelectedColumns();
- const fetchUserByName = async (username) => {
+
+  const fetchUserByName = async (username) => {
     const response = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/userTable?username=eq.${username}&select=id,username`, {
       method: "GET",
       headers: {
@@ -51,7 +53,8 @@ const fetchAllUsers = async () => {
   };
 
   fetchUserByName("田中太郎");
- const fetchSortedUsers = async (order = "desc") => {
+
+  const fetchSortedUsers = async (order = "desc") => {
     const response = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/userTable?select=id,username,created_at&order=created_at.${order}`, {
       method: "GET",
       headers: {
